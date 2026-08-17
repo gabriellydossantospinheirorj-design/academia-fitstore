@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Minha Conta | Academia Fit Store</title>
+
+    <!-- BOOTSTRAP -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- ÍCONES -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS PRINCIPAL -->
+    <link rel="stylesheet" href="css/style.css">
+
+
+    <!-- =====================================================
+         CSS EXCLUSIVO DA PÁGINA DO USUÁRIO
+    ====================================================== -->
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+            margin: 0;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            background: #f4f4f4;
+
+            color: #111;
+        }
+
+
+        /* =================================================
+           NAVBAR
+        ================================================= */
+
+        .usuario-navbar {
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+
+            height: 78px;
+
+            background: #111111;
+
+            z-index: 9999;
+
+            box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+        }
+
+
+        .usuario-navbar .container {
+            height: 100%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        /* LOGO */
+
+        .logo-area {
+            display: flex;
+
+            align-items: center;
+
+            text-decoration: none;
+
+            color: white;
+
+            font-size: 18px;
+
+            font-weight: 800;
+        }
+
+
+        .logo-area img {
+    width: 130px;
+    height: 65px;
+    object-fit: contain;
+    margin-right: 15px;
+}
+
+
+        .logo-fallback {
+            width: 45px;
+
+            height: 45px;
+
+            background: #b7ff00;
+
+            color: #111;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin-right: 10px;
+
+            font-size: 22px;
+        }
+
+
+        /* MENU */
+
+        .usuario-menu {
+            display: flex;
+
+            align-items: center;
+
+            gap: 30px;
+        }
+
+
+        .usuario-menu a {
+            color: #ffffff;
+
+            text-decoration: none;
+
+            font-weight: 600;
+
+            font-size: 15px;
+
+            transition: 0.3s;
+        }
+
+
+        .usuario-menu a:hover {
+            color: #b7ff00;
+        }
+
+
+        /* BOTÃO SAIR */
+
+        #btnSair {
+            border: none;
+
+            background: #b7ff00;
+
+            color: #111;
+
+            padding: 11px 20px;
+
+            border-radius: 6px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        #btnSair:hover {
+            background: white;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =================================================
+           ÁREA PRINCIPAL
+        ================================================= */
+
+        .usuario-main {
+            padding-top: 125px;
+
+            padding-bottom: 80px;
+
+            min-height: calc(100vh - 200px);
+        }
+
+
+        /* =================================================
+           CABEÇALHO
+        ================================================= */
+
+        .boas-vindas {
+            background: white;
+
+            border-radius: 16px;
+
+            padding: 35px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+
+            box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+
+            margin-bottom: 35px;
+        }
+
+
+        .avatar {
+            width: 90px;
+
+            height: 90px;
+
+            min-width: 90px;
+
+            background: #b7ff00;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 42px;
+
+            color: #111;
+        }
+
+
+        .mini-titulo {
+            color: #88bd00;
+
+            font-weight: 900;
+
+            font-size: 13px;
+
+            letter-spacing: 2px;
+        }
+
+
+        .boas-vindas h1 {
+            margin: 5px 0;
+
+            font-size: 38px;
+
+            font-weight: 900;
+        }
+
+
+        .boas-vindas h1 span {
+            color: #8dbf00;
+        }
+
+
+        .boas-vindas p {
+            margin: 0;
+
+            color: #777;
+
+            font-size: 16px;
+        }
+
+
+        /* =================================================
+           CARDS
+        ================================================= */
+
+        .conta-card {
+            background: white;
+
+            border-radius: 15px;
+
+            padding: 35px 25px;
+
+            text-align: center;
+
+            height: 100%;
+
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+
+            transition: 0.3s;
+        }
+
+
+        .conta-card:hover {
+            transform: translateY(-7px);
+
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+
+        .conta-card i {
+            display: block;
+
+            font-size: 42px;
+
+            color: #91c900;
+
+            margin-bottom: 18px;
+        }
+
+
+        .conta-card h3 {
+            font-size: 22px;
+
+            font-weight: 800;
+
+            margin-bottom: 10px;
+        }
+
+
+        .conta-card p {
+            color: #777;
+
+            font-size: 14px;
+
+            min-height: 42px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .conta-card button {
+            border: 1px solid #111;
+
+            background: white;
+
+            color: #111;
+
+            padding: 9px 18px;
+
+            border-radius: 6px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .conta-card button:hover {
+            background: #111;
+
+            color: white;
+        }
+
+
+        /* =================================================
+           CONTINUE SUA JORNADA
+        ================================================= */
+
+        .jornada {
+            margin-top: 40px;
+
+            background: #111;
+
+            color: white;
+
+            border-radius: 16px;
+
+            padding: 45px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 30px;
+        }
+
+
+        .jornada h2 {
+            font-size: 30px;
+
+            font-weight: 900;
+
+            margin: 8px 0;
+        }
+
+
+        .jornada p {
+            color: #aaa;
+
+            margin: 0;
+        }
+
+
+        .btn-produtos {
+            display: inline-block;
+
+            background: #b7ff00;
+
+            color: #111;
+
+            padding: 15px 25px;
+
+            border-radius: 7px;
+
+            text-decoration: none;
+
+            font-weight: 900;
+
+            white-space: nowrap;
+
+            transition: 0.3s;
+        }
+
+
+        .btn-produtos:hover {
+            background: white;
+
+            color: #111;
+        }
+
+
+        /* =================================================
+           FOOTER
+        ================================================= */
+
+        .usuario-footer {
+            background: #0b0b0b;
+
+            color: #777;
+
+            text-align: center;
+
+            padding: 30px 15px;
+        }
+
+
+        .usuario-footer p {
+            margin: 0;
+
+            font-size: 13px;
+        }
+
+
+        /* =================================================
+           RESPONSIVIDADE
+        ================================================= */
+
+        @media (max-width: 768px) {
+
+            .usuario-navbar {
+                height: auto;
+
+                min-height: 70px;
+
+                padding: 10px 0;
+            }
+
+
+            .usuario-navbar .container {
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+
+            .usuario-menu {
+                gap: 15px;
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+
+            .usuario-main {
+                padding-top: 180px;
+            }
+
+
+            .boas-vindas {
+                flex-direction: column;
+
+                text-align: center;
+
+                padding: 30px 20px;
+            }
+
+
+            .boas-vindas h1 {
+                font-size: 28px;
+            }
+
+
+            .jornada {
+                flex-direction: column;
+
+                text-align: center;
+
+                padding: 35px 20px;
+            }
+
+        }
+
+
+        @media (max-width: 480px) {
+
+            .usuario-menu {
+                gap: 10px;
+            }
+
+
+            .usuario-menu a {
+                font-size: 13px;
+            }
+
+
+            #btnSair {
+                padding: 8px 14px;
+
+                font-size: 13px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="usuario-navbar">
+
+    <div class="container">
+
+        <!-- LOGO -->
+
+        <a href="c:\Gabrielly\Avaliação\ENCANTODASERRA\FITSTORE\index.html"
+           class="logo-area">
+
+            <img
+                src="c:\Gabrielly\Avaliação\ENCANTODASERRA\FITSTORE\img\logo.png"
+                alt="Academia Fit Store"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+            <div class="logo-fallback"
+                 style="display:none;">
+
+                <i class="bi bi-lightning-charge-fill"></i>
+
+            </div>
+
+            Academia Fit Store
+
+        </a>
+
+
+        <!-- MENU -->
+
+        <div class="usuario-menu">
+
+            <a href="c:\Gabrielly\Avaliação\ENCANTODASERRA\FITSTORE\index.html">
+                Home
+            </a>
+
+            <a href="c:\Gabrielly\Avaliação\ENCANTODASERRA\FITSTORE\produtos.html">
+                Produtos
+            </a>
+
+            <a href="c:\Gabrielly\Avaliação\ENCANTODASERRA\FITSTORE\contato.html">
+                Sobre / Contato
+            </a>
+
+
+            <button id="btnSair">
+
+                <i class="bi bi-box-arrow-right"></i>
+
+                Sair
+
+            </button>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     CONTEÚDO
+===================================================== -->
+
+<main class="usuario-main">
+
+    <div class="container">
+
+
+        <!-- =================================================
+             BOAS-VINDAS
+        ================================================== -->
+
+        <section class="boas-vindas">
+
+            <div class="avatar">
+
+                <i class="bi bi-person-fill"></i>
+
+            </div>
+
+
+            <div>
+
+                <div class="mini-titulo">
+                    MINHA CONTA
+                </div>
+
+
+                <h1>
+
+                    Olá,
+                    <span id="nomeUsuario">
+                        Usuário
+                    </span>! 👋
+
+                </h1>
+
+
+                <p>
+                    Seja bem-vindo ao seu espaço na Academia Fit Store.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             CARDS
+        ================================================== -->
+
+        <div class="row g-4">
+
+
+            <!-- PERFIL -->
+
+            <div class="col-md-4">
+
+                <div class="conta-card">
+
+                    <i class="bi bi-person-circle"></i>
+
+                    <h3>
+                        Meu perfil
+                    </h3>
+
+                    <p>
+                        Consulte suas informações pessoais.
+                    </p>
+
+                    <button onclick="mostrarPerfil()">
+
+                        Ver perfil
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PEDIDOS -->
+
+            <div class="col-md-4">
+
+                <div class="conta-card">
+
+                    <i class="bi bi-box-seam"></i>
+
+                    <h3>
+                        Meus pedidos
+                    </h3>
+
+                    <p>
+                        Acompanhe seus pedidos e compras.
+                    </p>
+
+                    <button onclick="mostrarPedidos()">
+
+                        Ver pedidos
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- FAVORITOS -->
+
+            <div class="col-md-4">
+
+                <div class="conta-card">
+
+                    <i class="bi bi-heart"></i>
+
+                    <h3>
+                        Favoritos
+                    </h3>
+
+                    <p>
+                        Produtos que você marcou como favoritos.
+                    </p>
+
+                    <button onclick="mostrarFavoritos()">
+
+                        Ver favoritos
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             JORNADA
+        ================================================== -->
+
+        <section class="jornada">
+
+            <div>
+
+                <div class="mini-titulo">
+                    ACADEMIA FIT STORE
+                </div>
+
+                <h2>
+                    Continue sua jornada 💪
+                </h2>
+
+                <p>
+                    Encontre equipamentos e acessórios para seus próximos treinos.
+                </p>
+
+            </div>
+
+
+            <a href="c:\Gabrielly\Avaliação\ENCANTODASERRA\FITSTORE\produtos.html"
+               class="btn-produtos">
+
+                Ver produtos
+
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="usuario-footer">
+
+    <p>
+        © 2026 Academia Fit Store.
+        Todos os direitos reservados.
+    </p>
+
+</footer>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    /* =================================================
+       VERIFICAR LOGIN
+    ================================================= */
+
+    const logado =
+        localStorage.getItem("usuarioLogado");
+
+
+    if (logado !== "true") {
+
+        window.location.href = "c:\Gabrielly\Avaliação\ENCANTODASERRA\FITSTORE\login.html";
+
+        return;
+
+    }
+
+
+
+    /* =================================================
+       PEGAR NOME DO USUÁRIO
+    ================================================= */
+
+    const nome =
+        localStorage.getItem("nomeUsuario");
+
+
+    if (nome) {
+
+        document.getElementById(
+            "nomeUsuario"
+        ).textContent = nome;
+
+    }
+
+
+
+    /* =================================================
+       SAIR
+    ================================================= */
+
+    document
+        .getElementById("btnSair")
+        .addEventListener("click", function () {
+
+
+            localStorage.removeItem(
+                "usuarioLogado"
+            );
+
+
+            localStorage.removeItem(
+                "nomeUsuario"
+            );
+
+
+            window.location.href =
+                "login.html";
+
+        });
+
+});
+
+
+
+/* =====================================================
+   PERFIL
+===================================================== */
+
+function mostrarPerfil() {
+
+    const dados =
+        localStorage.getItem("usuarioFitStore");
+
+
+    if (!dados) {
+
+        alert("Nenhum usuário encontrado.");
+
+        return;
+
+    }
+
+
+    const usuario =
+        JSON.parse(dados);
+
+
+    alert(
+        "👤 MEU PERFIL\n\n" +
+
+        "Nome: " +
+        usuario.nome +
+
+        "\nE-mail: " +
+        usuario.email
+    );
+
+}
+
+
+
+/* =====================================================
+   PEDIDOS
+===================================================== */
+
+function mostrarPedidos() {
+
+    alert(
+        "📦 MEUS PEDIDOS\n\n" +
+
+        "Você ainda não possui pedidos realizados."
+    );
+
+}
+
+
+
+/* =====================================================
+   FAVORITOS
+===================================================== */
+
+function mostrarFavoritos() {
+
+    alert(
+        "♡ FAVORITOS\n\n" +
+
+        "Você ainda não adicionou produtos aos favoritos."
+    );
+
+}
+
+</script>
+
+
+</body>
+
+</html>

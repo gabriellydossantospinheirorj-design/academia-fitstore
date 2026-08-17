@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Academia Fit Store</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="c:\Gabrielly\Avaliação\ENCANTODASERRA\FITSTORE\css\style.css">
+
+</head>
+
+<body class="login-page">
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+
+    <div class="container">
+
+        <a class="navbar-brand d-flex align-items-center"
+           href="c:\Gabrielly\Avaliação\ENCANTODASERRA\FITSTORE\index.html">
+
+            <img src="c:\Gabrielly\Avaliação\ENCANTODASERRA\FITSTORE\img\logo.png"
+                 alt="Logo Academia Fit Store"
+                 class="logo">
+
+            <span class="ms-2 fw-bold">
+                Academia Fit Store
+            </span>
+
+        </a>
+
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menuPrincipal">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <div class="collapse navbar-collapse"
+             id="menuPrincipal">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="c:\Gabrielly\Avaliação\ENCANTODASERRA\FITSTORE\index.html">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="c:\Gabrielly\Avaliação\ENCANTODASERRA\FITSTORE\produtos.html">
+                        Produtos
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="c:\Gabrielly\Avaliação\ENCANTODASERRA\FITSTORE\contato.html">
+                        Sobre / Contato
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- LOGIN -->
+
+<main class="login-container">
+
+    <div class="login-card">
+
+        <div class="login-icon">
+            <i class="bi bi-person-fill"></i>
+        </div>
+
+        <h1>Bem-vindo!</h1>
+
+        <p class="login-subtitle">
+            Entre na sua conta da Academia Fit Store.
+        </p>
+
+
+        <!-- FORMULÁRIO DE LOGIN -->
+
+        <form id="loginForm">
+
+            <div class="form-group">
+
+                <label for="email">
+                    E-mail
+                </label>
+
+                <div class="input-container">
+
+                    <i class="bi bi-envelope"></i>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Digite seu e-mail"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="senha">
+                    Senha
+                </label>
+
+                <div class="input-container">
+
+                    <i class="bi bi-lock"></i>
+
+                    <input
+                        type="password"
+                        id="senha"
+                        placeholder="Digite sua senha"
+                        required>
+
+                    <button
+                        type="button"
+                        class="mostrar-senha"
+                        id="mostrarSenha">
+
+                        <i class="bi bi-eye"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="login-options">
+
+                <a href="#" id="esqueciSenha">
+                    Esqueci minha senha
+                </a>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn btn-principal btn-login-page">
+
+                <i class="bi bi-box-arrow-in-right"></i>
+
+                Entrar
+
+            </button>
+
+        </form>
+
+
+        <!-- CRIAR CONTA -->
+
+        <div class="criar-conta">
+
+            <p>
+                Ainda não possui uma conta?
+            </p>
+
+            <button
+                class="btn btn-outline-dark btn-sm"
+                id="criarConta">
+
+                Criar uma conta
+
+            </button>
+
+        </div>
+
+
+        <a href="c:\Gabrielly\Avaliação\ENCANTODASERRA\FITSTORE\index.html"
+           class="voltar-loja">
+
+            <i class="bi bi-arrow-left"></i>
+
+            Voltar para a loja
+
+        </a>
+
+    </div>
+
+</main>
+
+
+<!-- MODAL CRIAR CONTA -->
+
+<div class="modal fade"
+     id="modalCadastro"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Criar minha conta
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <form id="cadastroForm">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Nome
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="nomeCadastro"
+                            placeholder="Seu nome"
+                            required>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            E-mail
+                        </label>
+
+                        <input
+                            type="email"
+                            class="form-control"
+                            id="emailCadastro"
+                            placeholder="Seu e-mail"
+                            required>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Senha
+                        </label>
+
+                        <input
+                            type="password"
+                            class="form-control"
+                            id="senhaCadastro"
+                            placeholder="Crie uma senha"
+                            required>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-principal w-100">
+
+                        Criar conta
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<footer class="footer login-footer">
+
+    <div class="container text-center">
+
+        <p class="copyright">
+            © 2026 Academia Fit Store.
+            Todos os direitos reservados.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="c:\Gabrielly\Avaliação\ENCANTODASERRA\FITSTORE\jv\script.js"></script>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    /* =====================================================
+       MOSTRAR SENHA
+    ===================================================== */
+
+    const mostrarSenha =
+        document.getElementById("mostrarSenha");
+
+    const senha =
+        document.getElementById("senha");
+
+
+    mostrarSenha.addEventListener("click", function () {
+
+        if (senha.type === "password") {
+
+            senha.type = "text";
+
+            mostrarSenha.innerHTML =
+                '<i class="bi bi-eye-slash"></i>';
+
+        } else {
+
+            senha.type = "password";
+
+            mostrarSenha.innerHTML =
+                '<i class="bi bi-eye"></i>';
+
+        }
+
+    });
+
+
+    /* =====================================================
+       ABRIR CADASTRO
+    ===================================================== */
+
+    const criarConta =
+        document.getElementById("criarConta");
+
+    const modalCadastro =
+        new bootstrap.Modal(
+            document.getElementById("modalCadastro")
+        );
+
+
+    criarConta.addEventListener("click", function () {
+
+        modalCadastro.show();
+
+    });
+
+
+    /* =====================================================
+       CRIAR CONTA
+    ===================================================== */
+
+    const cadastroForm =
+        document.getElementById("cadastroForm");
+
+
+    cadastroForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+
+        const nome =
+            document.getElementById("nomeCadastro").value.trim();
+
+        const email =
+            document.getElementById("emailCadastro").value.trim();
+
+        const senha =
+            document.getElementById("senhaCadastro").value;
+
+
+        if (!nome || !email || !senha) {
+
+            alert("Preencha todos os campos.");
+
+            return;
+
+        }
+
+
+        /* SALVA OS DADOS NO NAVEGADOR */
+
+        const usuario = {
+
+            nome: nome,
+            email: email,
+            senha: senha
+
+        };
+
+
+        localStorage.setItem(
+            "usuarioFitStore",
+            JSON.stringify(usuario)
+        );
+
+
+        alert(
+            "Conta criada com sucesso! Agora você pode entrar."
+        );
+
+
+        modalCadastro.hide();
+
+
+        /* PREENCHE O LOGIN AUTOMATICAMENTE */
+
+        document.getElementById("email").value = email;
+
+        document.getElementById("senha").value = senha;
+
+    });
+
+
+    /* =====================================================
+       LOGIN
+    ===================================================== */
+
+    const loginForm =
+        document.getElementById("loginForm");
+
+
+    loginForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+
+        const email =
+            document.getElementById("email").value.trim();
+
+        const senhaDigitada =
+            document.getElementById("senha").value;
+
+
+        /* RECUPERA USUÁRIO */
+
+        const usuarioSalvo =
+            localStorage.getItem("usuarioFitStore");
+
+
+        if (!usuarioSalvo) {
+
+            alert(
+                "Você ainda não possui uma conta. Clique em 'Criar uma conta'."
+            );
+
+            return;
+
+        }
+
+
+        const usuario =
+            JSON.parse(usuarioSalvo);
+
+
+        /* VERIFICA OS DADOS */
+
+        if (
+            email === usuario.email &&
+            senhaDigitada === usuario.senha
+        ) {
+
+
+            /* MARCA COMO LOGADO */
+
+            localStorage.setItem(
+                "usuarioLogado",
+                "true"
+            );
+
+
+            /* GUARDA O NOME DO USUÁRIO */
+
+            localStorage.setItem(
+                "nomeUsuario",
+                usuario.nome
+            );
+
+
+            alert(
+                "Login realizado com sucesso! Bem-vindo, "
+                + usuario.nome + "!"
+            );
+
+
+            /* VAI PARA A PÁGINA DO USUÁRIO */
+
+            window.location.href =
+                "usuario.html";
+
+
+        } else {
+
+            alert(
+                "E-mail ou senha incorretos."
+            );
+
+        }
+
+    });
+
+
+    /* =====================================================
+       ESQUECI A SENHA
+    ===================================================== */
+
+    document
+        .getElementById("esqueciSenha")
+        .addEventListener("click", function (event) {
+
+            event.preventDefault();
+
+            alert(
+                "Em um sistema real, um link de recuperação seria enviado para o seu e-mail."
+            );
+
+        });
+
+});
+
+</script>
+
+</body>
+</html>
